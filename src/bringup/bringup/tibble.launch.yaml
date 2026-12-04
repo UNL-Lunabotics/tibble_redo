@@ -124,6 +124,9 @@ launch:
       children:
         - include:
             file: "$(find-pkg-share bringup)/bringup/odometry.launch.yaml"
+            let:
+              - name: "use_sim"
+                value: "$(var use_sim)"
 
   # RTAB-MAP launch
   - include:

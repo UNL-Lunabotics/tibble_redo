@@ -1,6 +1,10 @@
 %YAML 1.2
 ---
 launch:
+  - arg:
+      name: "use_sim"
+      default: "false"
+
   - group:
       # Remap MOLA's Odometry output
       - set_remap:
