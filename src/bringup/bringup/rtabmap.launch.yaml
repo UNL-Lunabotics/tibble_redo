@@ -31,6 +31,10 @@ launch:
         - name: approx_sync
           value: "true"
 
+        # Don't publish its own odom
+        - name: visual_odometry
+          value: "false"
+
         # I don't think this is needed?
         - name: rtabmap_args
           value: "--delete_db_on_start"
