@@ -32,6 +32,7 @@ services:
       - /dev/serial/by-id:/dev/serial/by-id:ro    # Binding this provides stable device naming (/dev/ttyUSB0 won't change)
       - /dev:/dev                                 # Gives access to ALL devices (USB, input, cameras, etc)
       - /tmp/.X11-unix:/tmp/.X11-unix:rw          # Shares X server socket which is required for GUI apps on Linux
+      - /run/desktop/mnt/host/wslg/.X11-unix:/tmp/.X11-unix:rw # Shares X server socket which is required for GUI apps on Windows
 
     cap_add:  # Add specific linux kernal capabilities to the container
       - SYS_NICE      # For real-time scheduling, allows setting thread priority
@@ -42,7 +43,7 @@ services:
       - input     # input is for gamepad
 
     environment:
-      - DISPLAY=${DISPLAY}          # Tells the GUI apps where to render (current display)
+      - DISPLAY=:0                  # Tells the GUI apps where to render (main display)
       - QT_X11_NO_MITSHM=1          # Prevents Qt crashes in containers
       - ROS_DOMAIN_ID=0             # Explicitly sets the DDS domain
       - QT_QPA_PLATFORM=xcb         # Forces X11 backend to avoid wayland compatibility issues
