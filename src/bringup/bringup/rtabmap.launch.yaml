@@ -5,7 +5,7 @@ launch:
       file: "$(find-pkg-share rtabmap_launch)/launch/rtabmap.launch.py"
       arg:
         - name: use_sim_time
-          value: "true"
+          value: "$(var use_sim)"
         - name: frame_id
           value: "base_link"
         - name: odom_topic
