@@ -128,3 +128,10 @@ launch:
   # RTAB-MAP launch
   - include:
       file: "$(find-pkg-share bringup)/bringup/rtabmap.launch.yaml"
+      let:
+        - name: "robot_name"
+          value: "$(var robot_name)"
+        - name: "camera_name"
+          value: "depth_1"
+        - name: "use_sim"
+          value: "$(var use_sim)"

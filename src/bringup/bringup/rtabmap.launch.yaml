@@ -1,11 +1,21 @@
 %YAML 1.2
 ---
 launch:
+  - arg:
+      name: "robot_name"
+      default: "robot"
+  - arg:
+      name: "camera_name"
+      default: "camera"
+  - arg:
+      name: "use_sim"
+      default: "false"
+
   - include:
       file: "$(find-pkg-share rtabmap_launch)/launch/rtabmap.launch.py"
       arg:
         - name: use_sim_time
-          value: "true"
+          value: "$(var use_sim)"
         - name: frame_id
           value: "base_link"
         - name: odom_topic
@@ -13,11 +23,11 @@ launch:
         - name: imu_topic
           value: "/imu/out"
         - name: rgb_topic
-          value: "/camera/depth_1/color/image_raw"
+          value: "/camera/$(var camera_name)/color/image_raw"
         - name: camera_info_topic
-          value: "/camera/depth_1/camera_info"
+          value: "/camera/$(var camera_name)/camera_info"
         - name: depth_topic
-          value: "/camera/depth_1/depth/image_rect_raw"
+          value: "/camera/$(var camera_name)/depth/image_rect_raw"
         - name: approx_sync
           value: "true"
 
