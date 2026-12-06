@@ -38,7 +38,16 @@ launch:
         # Don't publish its own odom
         - name: visual_odometry
           value: "false"
+        - name: icp_odometry
+          value: "false"
 
+        # - name: odom_frame_id
+        #   value: "odom"
+        - name: stereo
+          value: "false"
+        - name: frame_id
+          value: "camera_link"
+        
         # I don't think this is needed?
         - name: rtabmap_args
           value: "--delete_db_on_start"

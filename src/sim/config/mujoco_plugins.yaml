@@ -2,6 +2,7 @@
   ros__parameters:
     mujoco_plugins:
       mujoco_3d_lidar_plugin:
+        publish_rate: 50.0
         type: "mujoco_ros2_control_plugins/Mujoco3dLidarPlugin"
         lidar:
           frame_name: lidar_link_optical
