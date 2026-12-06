@@ -8,6 +8,11 @@
 # 7. Read/write ability with serial microcontrollers
 # 8. Real time scheduling enabled
 
+# PROFILES (pick exactly one, see doc/network_stack.md):
+    #   wired - one machine, or a controller plugged into the onboard computer. Fast DDS, no Zenoh.
+    #   robot - the onboard computer in a two-machine setup. Runs the robot's Zenoh router.
+    #   base  - the base station. Runs a local Zenoh router that connects to the robot.
+
 name: tibble_redo
 
 services:
@@ -30,14 +35,14 @@ services:
     profiles:
       - wired
 
-  # This service assumes you are using two machines requiring strict networking
-  # Enables Zenoh and runs a router on the host machine
-  tibble_wireless:
+  # Onboard computer in a two-machine setup. The container's main process is the robot's
+  # Zenoh router, so the router is up whenever the container is.
+  tibble_robot:
     extends:
       file: compose-base.yaml
       service: tibble_base
 
-    container_name: tibble_wireless
+    container_name: tibble_robot
 
     ports:
       - "9090:9090"
@@ -45,23 +50,43 @@ services:
 
     environment:
       - RMW_IMPLEMENTATION=rmw_zenoh_cpp
-      - ZENOH_CONFIG=/docker/zenoh_client.json5
+      - 'ZENOH_CONFIG_OVERRIDE=connect/endpoints=["tcp/localhost:${ZENOH_PORT:-7447}"]'
 
-    depends_on:
-      - zenoh_router
-
-    profiles:
-      - wireless
-
-  zenoh_router:
-    image: eclipse/zenoh
-    container_name: zenoh_router
-    network_mode: host
-    restart: unless-stopped
-
+    # Router listens on every interface ([::]) so the base station's router can reach it.
     command:
-      - --listen
-      - tcp/0.0.0.0:${ZENOH_ROUTER_PORT:-7447}
+      - env
+      - 'ZENOH_CONFIG_OVERRIDE=listen/endpoints=["tcp/[::]:${ZENOH_PORT:-7447}"]'
+      - /opt/ros/jazzy/lib/rmw_zenoh_cpp/rmw_zenohd
+
+    
+    profiles:
+      - robot
+  
+  # Base station in a two-machine setup. The container's main process is a Zenoh router that
+  # connects out to the robot's router. Shells opened with `exec` are ROS nodes that talk to
+  # this local router, so base-only traffic never crosses the wireless link.
+  tibble_base_station:
+    extends:
+      file: compose-base.yaml
+      service: tibble_base
+
+    container_name: tibble_base_station
+
+    # Every process in the container gets these. Nodes only ever connect to their own machine's router.
+    environment:
+      - RMW_IMPLEMENTATION=rmw_zenoh_cpp
+      - 'ZENOH_CONFIG_OVERRIDE=connect/endpoints=["tcp/localhost:${ZENOH_PORT:-7447}"]'
+
+    # The router runs as the main process, with its own override set by `env` for it alone.
+    # listen 127.0.0.1: nothing on the network can connect in to the base station.
+    # connect ROBOT_ADDR: the base station dials the robot (set ROBOT_ADDR in docker/.env).
+    # If ROBOT_ADDR_NOT_SET shows up in `docker logs tibble_base_station`, the .env is missing.
+    command:
+      - env
+      - 'ZENOH_CONFIG_OVERRIDE=listen/endpoints=["tcp/127.0.0.1:${ZENOH_PORT:-7447}"];connect/endpoints=["tcp/${ROBOT_ADDR:-ROBOT_ADDR_NOT_SET}"]'
+      - /opt/ros/jazzy/lib/rmw_zenoh_cpp/rmw_zenohd
 
     profiles:
-      - wireless
+      - base
+
+

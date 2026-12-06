@@ -7,6 +7,14 @@ launch:
   - arg:
       name: "use_sim_time"
       default: "false"
+  # Run the node that reads the physical controller. Belongs on the machine the controller is plugged into.
+  - arg:
+      name: "run_joy_node"
+      default: "true"
+  # Run teleop_twist_joy and twist_mux. These belong on the robot so only /joy crosses the link.
+  - arg:
+      name: "run_teleop"
+      default: "true"
 
   - let:
       name: "joy_params"
@@ -22,6 +30,8 @@ launch:
       name: "joy"
       param:
         - from: "$(var joy_params)"
+      if: "$(var run_joy_node)"
+      
   # This node subscribes to /joy and turns it into cmd_vel_joy
   - node:
       pkg: "teleop_twist_joy"
@@ -31,6 +41,7 @@ launch:
         - from: "$(var joy_params)"
         - name: "use_sim_time"
           value: "$(var use_sim_time)"
+      if: "$(var run_teleop)"
       remap:
         - from: "cmd_vel"
           to: "cmd_vel_joy" # This is what twist_mux expects since we have many cmd_vel's
@@ -42,3 +53,4 @@ launch:
         - from: "$(var twist_mux_params)"
         - name: "use_sim_time"
           value: "$(var use_sim_time)"
+      if: "$(var run_teleop)"

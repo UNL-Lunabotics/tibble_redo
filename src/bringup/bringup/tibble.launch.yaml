@@ -67,6 +67,8 @@ launch:
   
 
   # Gamepad/joy launch
+  # teleop_twist_joy and twist_mux always run on the robot. The joy node only runs here when the
+  # controller is plugged into the robot (wired). With wireless, the base station runs it instead.
   - include:
       file: "$(find-pkg-share bringup)/bringup/gamepad.launch.yaml"
       let:
@@ -74,7 +76,10 @@ launch:
           value: "$(var robot_name)"
         - name: "use_sim_time"
           value: "$(var use_sim)"
-      unless: "$(var use_wireless)"
+        - name: "run_joy_node"
+          value: "$(not $(var use_wireless))"
+        - name: "run_teleop"
+          value: "true"
 
 
   # Sim launch
