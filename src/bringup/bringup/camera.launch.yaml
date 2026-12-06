@@ -23,3 +23,20 @@ launch:
           value: true
         - name: unite_imu_method
           value: 2   # 0=none, 1=copy, 2=linear_interpolation
+
+  - node:
+      pkg: imu_filter_madgwick
+      exec: imu_filter_madgwick_node
+      name: imu_filter
+      param:
+        - name: use_mag
+          value: false
+        # - name: world_frame
+        #   value: enu
+        - name: publish_tf
+          value: false
+      remap:
+        - from: "imu/data_raw"
+          to: "/camera/$(var camera_name)/imu"
+        - from: "imu/data"
+          to: "/camera/$(var camera_name)/imu_filtered"
