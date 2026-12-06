@@ -23,7 +23,7 @@ launch:
         - name: odom_topic
           value: "/odom"
         - name: imu_topic
-          value: "/imu/out"
+          value: "/camera/$(var camera_name)/imu"
         - name: rgb_topic
           value: "/camera/$(var camera_name)/color/image_raw"
         - name: camera_info_topic
