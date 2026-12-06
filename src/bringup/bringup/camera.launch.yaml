@@ -8,7 +8,7 @@ launch:
       name: "camera_name"
       default: "camera"
 
-  - node:
+  - node: # https://deepwiki.com/realsenseai/realsense-ros/4.4-parameters-reference
       pkg: realsense2_camera
       exec: realsense2_camera_node
       name: "$(var camera_name)"
@@ -24,7 +24,7 @@ launch:
         - name: unite_imu_method
           value: 2   # 0=none, 1=copy, 2=linear_interpolation
 
-  - node:
+  - node: # https://github.com/CCNYRoboticsLab/imu_tools/blob/rolling/imu_filter_madgwick/config/imu_filter.yaml
       pkg: imu_filter_madgwick
       exec: imu_filter_madgwick_node
       name: imu_filter

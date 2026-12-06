@@ -13,7 +13,7 @@ launch:
           value: "false"
         - name: "use_mock_hardware"
           value: "true"
-  - node:
+  - node: # https://wiki.ros.org/joint_state_publisher#Parameters
       pkg: "joint_state_publisher_gui"
       exec: "joint_state_publisher_gui"
       name: "joint_gui"

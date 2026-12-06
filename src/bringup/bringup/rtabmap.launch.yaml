@@ -11,7 +11,7 @@ launch:
       name: "use_sim"
       default: "false"
 
-  - include:
+  - include: # https://deepwiki.com/introlab/rtabmap_ros/6.1-parameters
       file: "$(find-pkg-share rtabmap_launch)/launch/rtabmap.launch.py"
       arg:
         - name: use_sim_time

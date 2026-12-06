@@ -18,7 +18,7 @@ launch:
       name: "urdf_path"
       value: "$(find-pkg-share description)/urdf/$(var robot_name).urdf.xacro"
 
-  - node:
+  - node: # https://github.com/ros/robot_state_publisher#parameters
       pkg: "robot_state_publisher"
       exec: "robot_state_publisher"
       name: "robot_state_publisher"
