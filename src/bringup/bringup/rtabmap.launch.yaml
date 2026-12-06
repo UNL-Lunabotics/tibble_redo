@@ -27,7 +27,7 @@ launch:
         - name: rgb_topic
           value: "/camera/$(var camera_name)/color/image_raw"
         - name: camera_info_topic
-          value: "/camera/$(var camera_name)/camera_info"
+          value: "/camera/$(var camera_name)/color/camera_info"
         - name: depth_topic
           value: "/camera/$(var camera_name)/depth/image_rect_raw"
 
