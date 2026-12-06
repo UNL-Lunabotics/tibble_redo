@@ -16,6 +16,8 @@ launch:
       arg:
         - name: use_sim_time
           value: "$(var use_sim)"
+
+        # Map topics
         - name: frame_id
           value: "base_link"
         - name: odom_topic
@@ -28,6 +30,8 @@ launch:
           value: "/camera/$(var camera_name)/camera_info"
         - name: depth_topic
           value: "/camera/$(var camera_name)/depth/image_rect_raw"
+
+        # Allow sensor data with slightly mismatched timestamps
         - name: approx_sync
           value: "true"
 
@@ -39,6 +43,7 @@ launch:
         - name: rtabmap_args
           value: "--delete_db_on_start"
 
+        # Visualization
         - name: rviz
           value: "true"
         - name: rtabmap_viz
