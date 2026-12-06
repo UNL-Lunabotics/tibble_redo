@@ -11,7 +11,7 @@ launch:
           from: "/lidar_odometry/pose"
           to: "/odom"
 
-      - include:
+      - include: # https://docs.mola-slam.org/latest/mola_lo_apps.html#ros-2-launch-file-live-lidar-odometry under all launch arguments expandable box
           file: "$(find-pkg-share mola_lidar_odometry)/ros2-launchs/ros2-lidar-odometry.launch.py"
           arg:
             # LiDAR
