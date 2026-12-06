@@ -1,9 +1,0 @@
-{
-  mode: "client",
-  connect: {
-    endpoints: [
-      /// Router is on localhost because both containers share host networking
-      "tcp/127.0.0.1:7447"
-    ]
-  }
-}
