@@ -86,7 +86,7 @@ rplidar_node:
     #
     #          Do not forget to disable point cloud publishing to optimise
     #          throughput when not debugging, or if not using the cloud msg.
-    interpolated_rays: false
+    interpolated_rays: true
 
     # computed_ray_count:
     #   Fixed beam count for the LaserScan message. RoboPeak lidars provide
