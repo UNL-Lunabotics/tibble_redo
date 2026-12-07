@@ -41,6 +41,10 @@ launch:
         - name: icp_odometry
           value: "false"
 
+        # Start with a clean database on each run
+        - name: rtabmap_args
+          value: "--delete_db_on_start"
+
         # Visualization
         - name: rviz
           value: "true"
