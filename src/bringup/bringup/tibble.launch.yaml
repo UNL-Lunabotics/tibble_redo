@@ -118,15 +118,12 @@ launch:
           value: "$(var robot_name)"
       unless: "$(var use_sim)"
 
-  # Odometry launch (delayed)
-  - timer:
-      period: 10.0
-      children:
-        - include:
-            file: "$(find-pkg-share bringup)/bringup/odometry.launch.yaml"
-            let:
-              - name: "use_sim"
-                value: "$(var use_sim)"
+  # Odometry launch
+  - include:
+      file: "$(find-pkg-share bringup)/bringup/odometry.launch.yaml"
+      let:
+        - name: "use_sim"
+          value: "$(var use_sim)"
 
   # RTAB-MAP launch
   - include:
