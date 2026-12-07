@@ -1,6 +1,6 @@
 %YAML 1.2
 ---
 launch:
-    - executable:
+    - executable: # https://github.com/justagist/ros_rerun_bridge/blob/main/docs/CONFIGURATION.md
           cmd: "ros-rerun-bridge --auto --config $(find-pkg-share bringup)/config/rerun_bridge.yaml --serve"
           output: screen
