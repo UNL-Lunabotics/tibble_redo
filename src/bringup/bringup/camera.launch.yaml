@@ -8,7 +8,7 @@ launch:
       name: "camera_name"
       default: "camera"
 
-  - node:
+  - node: # https://deepwiki.com/realsenseai/realsense-ros/4.4-parameters-reference
       pkg: realsense2_camera
       exec: realsense2_camera_node
       name: "$(var camera_name)"
@@ -35,3 +35,20 @@ launch:
           value: 300
         - name: rgb_camera.gain
           value: 128
+          
+  - node: # https://github.com/CCNYRoboticsLab/imu_tools/blob/rolling/imu_filter_madgwick/config/imu_filter.yaml
+      pkg: imu_filter_madgwick
+      exec: imu_filter_madgwick_node
+      name: imu_filter
+      param:
+        - name: use_mag
+          value: false
+        # - name: world_frame
+        #   value: enu
+        - name: publish_tf
+          value: false
+      remap:
+        - from: "imu/data_raw"
+          to: "/camera/$(var camera_name)/imu"
+        - from: "imu/data"
+          to: "/camera/$(var camera_name)/imu_filtered"

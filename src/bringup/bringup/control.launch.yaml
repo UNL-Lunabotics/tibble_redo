@@ -7,9 +7,12 @@ launch:
   - arg:
       name: "use_sim"
       default: "false"
+  - arg:
+      name: "camera_name"
+      default: "camera"
 
   # This is the supervisor that manages /joy and the state machine
-  - node:
+  - node: # no param reference, custom executable
       pkg: "supervisor"
       exec: "$(var robot_name)_supervisor"
       name: "$(var robot_name)_supervisor"
@@ -17,7 +20,7 @@ launch:
         - from: "$(find-pkg-share supervisor)/config/$(var robot_name)_supervisor.yaml"
 
   # This is the controller manager
-  - node:
+  - node: # https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html#parameters
       pkg: "controller_manager"
       exec: "ros2_control_node"
       # let this default to what tibble_controller.yaml puts in
@@ -26,7 +29,7 @@ launch:
       unless: "$(var use_sim)"
 
   # This is the sim control node
-  - node:
+  - node: # https://control.ros.org/jazzy/doc/ros2_control/controller_manager/doc/userdoc.html#parameters
       pkg: "controller_manager"
       exec: "ros2_control_node"
       param:
@@ -37,14 +40,14 @@ launch:
       if: "$(var use_sim)"
   
   # This is the joint state broadcaster
-  - node:
+  - node: # https://control.ros.org/jazzy/doc/ros2_controllers/joint_state_broadcaster/doc/userdoc.html#parameters
       pkg: "controller_manager"
       exec: "spawner"
       name: "joint_state_broadcaster" # These both must match tibble_controller.yaml
       args: "joint_state_broadcaster"
 
   # This is the custom ROS2 Controller
-  - node:
+  - node: # gets params from the _controller.yaml
       pkg: "controller_manager"
       exec: "spawner"
       args: "$(var robot_name)_controller"
@@ -61,9 +64,9 @@ launch:
       if: "$(var use_sim)"
 
   # IMU broadcaster for sim
-  - node:
+  - node: # https://control.ros.org/jazzy/doc/ros2_controllers/imu_sensor_broadcaster/doc/userdoc.html#list-of-parameters
       pkg: "controller_manager"
       exec: "spawner"
       name: "imu_sensor_broadcaster"
-      args: "imu_sensor_broadcaster  --controller-ros-args '-r /imu_sensor_broadcaster/imu:=/imu/out -r /imu_sensor_broadcaster/transition_event:=/imu/transition_event'"
+      args: "imu_sensor_broadcaster  --controller-ros-args '-r /imu_sensor_broadcaster/imu:=/camera/depth_1/imu_filtered -r /imu_sensor_broadcaster/transition_event:=/imu/transition_event'"
       if: "$(var use_sim)"

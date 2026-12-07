@@ -16,14 +16,14 @@ launch:
       value: "$(find-pkg-share control)/config/twist_mux.yaml"
 
   # This node reads from the controller
-  - node:
+  - node: # https://docs.ros.org/en/ros2_packages/jazzy/api/joy/#parameters
       pkg: "joy"
       exec: "joy_node"
       name: "joy"
       param:
         - from: "$(var joy_params)"
   # This node subscribes to /joy and turns it into cmd_vel_joy
-  - node:
+  - node: # https://docs.ros.org/en/ros2_packages/jazzy/api/teleop_twist_joy/#parameters
       pkg: "teleop_twist_joy"
       exec: "teleop_node"
       name: "teleop_twist_joy"
@@ -35,7 +35,7 @@ launch:
         - from: "cmd_vel"
           to: "cmd_vel_joy" # This is what twist_mux expects since we have many cmd_vel's
 
-  - node:
+  - node: # https://deepwiki.com/ros-teleop/twist_mux/5.1-yaml-configuration-files
       pkg: "twist_mux"
       exec: "twist_mux"
       param:

@@ -14,7 +14,7 @@ launch:
       value: "$(find-pkg-share sim)/worlds/$(var world_name).xml"
   
   # This node converts the urdf topic to mjcf format AND launches the gui
-  - node:
+  - node: # https://control.ros.org/rolling/doc/mujoco_ros2_control/mujoco_ros2_control/docs/tools.html#conversion-tool-usage
       pkg: "mujoco_ros2_control"
       exec: "robot_description_to_mjcf.sh"
       args: "--add_free_joint --scene $(var scene) --publish_topic /mujoco_robot_description"

@@ -36,6 +36,7 @@
           <instance name="lidar">
             <config key="resolution" value="360 1"/>
             <config key="azimuth_range" value="-3.14159 3.14159"/>
+            <config key="update_rate" value="50.0"/>
             <config key="elevation_range" value="0.0"/>
             <config key="max_range" value="10.0"/>
             <config key="min_range" value="0.1"/>
