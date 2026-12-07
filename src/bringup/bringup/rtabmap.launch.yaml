@@ -2,9 +2,6 @@
 ---
 launch:
   - arg:
-      name: "robot_name"
-      default: "robot"
-  - arg:
       name: "camera_name"
       default: "camera"
   - arg:
@@ -14,43 +11,35 @@ launch:
   - include: # https://deepwiki.com/introlab/rtabmap_ros/6.1-parameters
       file: "$(find-pkg-share rtabmap_launch)/launch/rtabmap.launch.py"
       arg:
+        # Simulation
         - name: use_sim_time
           value: "$(var use_sim)"
 
-        # Map topics
+        # Frames and odometry
         - name: frame_id
           value: "base_link"
         - name: odom_topic
           value: "/odom"
-        - name: imu_topic
-          value: "/camera/$(var camera_name)/imu_filtered"
+
+        # RGB-D camera
         - name: rgb_topic
           value: "/camera/$(var camera_name)/color/image_raw"
         - name: camera_info_topic
           value: "/camera/$(var camera_name)/color/camera_info"
         - name: depth_topic
           value: "/camera/$(var camera_name)/depth/image_rect_raw"
+        - name: imu_topic
+          value: "/camera/$(var camera_name)/imu_filtered"
 
-        # Allow sensor data with slightly mismatched timestamps
+        # Sensor synchronization
         - name: approx_sync
           value: "true"
 
-        # Don't publish its own odom
+        # External odometry only
         - name: visual_odometry
           value: "false"
         - name: icp_odometry
           value: "false"
-
-        # - name: odom_frame_id
-        #   value: "odom"
-        - name: stereo
-          value: "false"
-        - name: frame_id
-          value: "camera_link"
-        
-        # I don't think this is needed?
-        - name: rtabmap_args
-          value: "--delete_db_on_start"
 
         # Visualization
         - name: rviz
