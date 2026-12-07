@@ -26,7 +26,7 @@ launch:
 
         # Increase shutter speed to reduce motion blur in the AprilTag image.
         - name: rgb_camera.color_profile
-          value: "424x240x60"
+          value: "1920x1080x30"
         - name: rgb_camera.enable_auto_exposure
           value: false
         - name: rgb_camera.auto_exposure_priority
