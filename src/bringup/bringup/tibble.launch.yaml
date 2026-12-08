@@ -138,7 +138,7 @@ launch:
         - name: "use_sim"
           value: "$(var use_sim)"
         - name: "camera_name"
-          value: "$(var camera_name)"
+          value: "depth_1"
 
 
   # RTAB-MAP launch
