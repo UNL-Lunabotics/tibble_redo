@@ -4,6 +4,9 @@ launch:
   - arg:
       name: "use_sim"
       default: "false"
+  - arg:
+      name: "camera_name"
+      default: "camera"
 
   - group:
       # Remap MOLA's Odometry output
@@ -22,15 +25,15 @@ launch:
 
             # IMU
             - name: "imu_topic_name"
-              value: "/imu/out"
+              value: "/camera/$(var camera_name)/imu_filtered"
             - name: "use_imu_for_lio"
               value: "True"
 
             # (Optional) Wheel Odometry
-            - name: "odom_topic_name"
-              value: "/diff_drive_controller/odom"
-            - name: "odom_sensor_label"
-              value: "odom_wheels"
+            # - name: "odom_topic_name"
+            #   value: "/diff_drive_controller/odom"
+            # - name: "odom_sensor_label"
+            #   value: "odom_wheels"
 
             # Pipeline
             - name: "mola_lo_pipeline"
