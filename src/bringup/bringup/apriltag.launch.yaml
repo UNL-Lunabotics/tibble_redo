@@ -16,7 +16,7 @@ launch:
           from: "camera_info"
           to: "/camera/$(var camera_name)/color/camera_info"
 
-      - node:
+      - node: # https://docs.ros.org/en/jazzy/p/apriltag_ros/
           pkg: "apriltag_ros"
           exec: "apriltag_node"
           name: "apriltag"
