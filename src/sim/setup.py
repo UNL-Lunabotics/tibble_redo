@@ -14,7 +14,6 @@ setup(
         ('share/' + package_name, ['package.xml']),
         (os.path.join("share", package_name, "config"), glob("config/*")),
         # `*.*` means all files/folders with any name/extension
-        (os.path.join("share", package_name, "worlds"), glob("worlds/*.sdf")),
         (os.path.join("share", package_name, "worlds"), glob("worlds/*.*")),
         (os.path.join("share", package_name, "worlds", "textures"), glob("worlds/textures/*.*")),
         (os.path.join("share", package_name, "worlds", "meshes"), glob("worlds/meshes/*.*")),
