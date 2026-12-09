@@ -5,7 +5,7 @@ launch:
       name: "camera_name"
       default: "depth_1"
   - arg:
-      name: "use_sim_time"
+      name: "use_sim"
       default: "false"
 
   - group:
@@ -24,4 +24,4 @@ launch:
           param:
             - from: "$(find-pkg-share bringup)/config/apriltag.yaml"
             - name: "use_sim_time"
-              value: "$(var use_sim_time)"
+              value: "$(var use_sim)"

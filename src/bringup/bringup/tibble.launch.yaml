@@ -117,9 +117,8 @@ launch:
       let:
         - name: "camera_name"
           value: "depth_1"
-        - name: "use_sim_time"
+        - name: "use_sim"
           value: "$(var use_sim)"
-      unless: "$(var use_sim)"
 
 
   # LiDAR launch
