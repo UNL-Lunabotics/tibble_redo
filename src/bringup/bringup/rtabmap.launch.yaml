@@ -31,6 +31,10 @@ launch:
         - name: imu_topic
           value: "/camera/$(var camera_name)/imu_filtered"
 
+        # AprilTags
+        - name: tag_topic
+          value: "/detections"
+
         # Sensor synchronization
         - name: approx_sync
           value: "true"
