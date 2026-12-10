@@ -2,12 +2,11 @@
 # FILE:         run.py
 # AUTHOR:       Aiden Kimmerling <apkimmerling@gmail.com>
 # CREATED:      10-01-2026
-# LAST EDITED:  10-01-2026
+# LAST EDITED:  12-10-2026
 # DESCRIPTION:  This script sets up and runs both `correct_urdf.py` and 
-#               `stl_to_obj.py`. It has an optional argument for a urdf
-#               name. It then runs `stl_to_obj.py` using pipx to import
-#               `pymeshlab`. `stl_to_obj.py` is responsible for, as the
-#               name suggests, converting all STLs from a folder to OBJ.
+#               `copy_meshes.py`. It has an optional argument for a urdf
+#               name. It then runs `copy_meshes.py`, which is responsible
+#               for, copying the OBJ and MTL files into the meshes folder.
 #               Then, this script runs `correct_urdf.py`, which corrects
 #               parts of the URDF, such as correcting the mesh package.
 # USAGE:        python3 scripts/onshape-to-urdf/run.py "optional_urdf_name"
@@ -17,21 +16,20 @@
 
 import sys
 import subprocess
+from pathlib import Path
 
-urdf_name = sys.argv[1] if len(sys.argv) > 1 else "test"
-urdf_name += "_core.xacro"
+script = Path("scripts/onshape-to-urdf")
+export = script / "urdf_export_contents"
+end = Path("ros2/description/urdf")
 
-script_folder = "scripts/onshape-to-urdf"
-convert_folder = f"{script_folder}/urdf_export_contents"
-end_folder = "ros2/description/urdf"
+urdf_name = f"{sys.argv[1] if len(sys.argv) > 1 else 'test'}_core.xacro"
 
-print("Converting STL to OBJ")
-subprocess.run(["pipx", "run", "--spec", "pymeshlab", "python3",
-                f"{script_folder}/stl_to_obj.py", 
-                f"{convert_folder}/assets", f"{end_folder}/meshes"])
+print("Copying OBJ and MTL files to meshes folder")
+subprocess.run([sys.executable, script / "copy_meshes.py",
+                export / "assets", end / "meshes"], check=True)
 
 print("\nCorrecting the URDF")
-subprocess.run(["python3", f"{script_folder}/correct_urdf.py",
-                f"{convert_folder}/robot.urdf", f"{end_folder}/{urdf_name}"])
+subprocess.run([sys.executable, script / "correct_urdf.py",
+                export / "robot.urdf", end / urdf_name], check=True)
 
-print(f"\nDone! \nMeshes are located in {end_folder}/meshes. \nURDF is in {end_folder}/{urdf_name}")
+print(f"\nDone!\nMeshes: {end}/meshes\nURDF: {end / urdf_name}")
