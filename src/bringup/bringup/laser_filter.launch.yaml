@@ -4,9 +4,6 @@ launch:
   - node: # https://github.com/ros-perception/laser_filters/blob/rolling/doc/filters.rst#range-and-intensity
       pkg: "laser_filters"
       exec: "scan_to_scan_filter_chain"
-      name: "laser_filters"
+      name: "scan_to_scan_filter_chain"
       param:
         - from: "$(find-pkg-share bringup)/config/laser_filter.yaml"
-      # remap:
-      #   - from: "scan"
-      #     to: "/your_lidar_topic"
