@@ -130,6 +130,11 @@ launch:
       unless: "$(var use_sim)"
 
 
+  # Laser Filter Node
+  - include:
+      file: "$(find-pkg-share bringup)/bringup/laser_filter.launch.yaml"
+
+
   # Odometry launch
   - include:
       file: "$(find-pkg-share bringup)/bringup/odometry.launch.yaml"

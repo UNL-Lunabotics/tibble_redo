@@ -28,6 +28,26 @@
 
   <link name="lidar_link_optical"></link>
 
+  <!-- Testing LiDAR Blocker -->
+  <joint name="lidar_blocker_joint" type="fixed">
+    <parent link="lidar_link_optical" />
+    <child link="lidar_blocker_link" />
+    <origin xyz="-0.3 0 0.02" rpy="0 0 0" />
+  </joint>
+
+  <link name="lidar_blocker_link">
+    <visual>
+      <geometry>
+        <box size="0.05 0.05 0.2"/>
+      </geometry>
+    </visual>
+    <collision>
+      <geometry>
+        <box size="0.05 0.05 0.2"/>
+      </geometry>
+    </collision>
+  </link>
+
   <!-- RGBD Camera -->
   <joint name="camera_joint" type="fixed">
     <parent link="chassis_link" />

@@ -19,7 +19,7 @@ launch:
           arg:
             # LiDAR
             - name: "lidar_topic_name"
-              value: "/scan"
+              value: "/scan_filtered"
             - name: "lidar_topic_type"
               value: "LaserScan"
 
