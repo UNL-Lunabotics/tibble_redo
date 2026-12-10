@@ -45,6 +45,9 @@
   <exec_depend>mola_state_estimation</exec_depend>
   <exec_depend>mola_lidar_odometry</exec_depend>
 
+  <!-- LiDAR Scan Filter -->
+  <exec_depend>laser_filters</exec_depend>
+
   <export>
     <build_type>ament_python</build_type>
   </export>
